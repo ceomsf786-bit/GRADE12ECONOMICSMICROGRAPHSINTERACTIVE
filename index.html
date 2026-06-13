@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grade 12 Microeconomics Graph Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Grade 12 Economics</p>
+      <h1>Micro Graphs Interactive Lab</h1>
+      <p>Move curves, spot profit/loss, and test learners on Perfect Competition, Monopoly and Monopolistic Competition.</p>
+    </div>
+    <div class="score-card">
+      <span>Quiz score</span>
+      <strong id="score">0 / 0</strong>
+      <button id="resetScore" class="ghost">Reset</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Main sections">
+    <button class="tab active" data-tab="lab">1. Interactive graph lab</button>
+    <button class="tab" data-tab="quiz">2. Knowledge test</button>
+    <button class="tab" data-tab="draw">3. Draw-the-graph test</button>
+    <button class="tab" data-tab="memo">Teacher memo</button>
+  </nav>
+
+  <main>
+    <section id="lab" class="panel active">
+      <div class="toolbar card">
+        <label>
+          Market structure
+          <select id="marketSelect">
+            <option value="perfect_profit">Perfect competition: economic profit</option>
+            <option value="perfect_normal">Perfect competition: normal profit</option>
+            <option value="perfect_loss">Perfect competition: economic loss</option>
+            <option value="perfect_industry">Perfect competition: firm + industry</option>
+            <option value="monopoly_short">Monopoly: short run</option>
+            <option value="monopoly_long">Monopoly: long run</option>
+            <option value="mono_comp_short">Monopolistic competition: short run</option>
+            <option value="mono_comp_long">Monopolistic competition: long run</option>
+          </select>
+        </label>
+        <button id="randomise" class="primary">Random graph</button>
+        <button id="examMode" class="secondary">Hide labels</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card graph-card">
+          <div class="graph-top">
+            <div>
+              <h2 id="graphTitle">Graph</h2>
+              <p id="graphSubtitle">Move the sliders. The app calculates the result.</p>
+            </div>
+            <span id="resultBadge" class="badge">Result</span>
+          </div>
+          <svg id="econGraph" viewBox="0 0 760 520" role="img" aria-label="Interactive economics graph"></svg>
+          <p class="hint">Tip: Use the sliders below. In monopoly/monopolistic competition the output is where <b>MC = MR</b>. In perfect competition the output is where <b>MC = price</b>.</p>
+        </div>
+
+        <aside class="card">
+          <h2>Move the curves</h2>
+          <div id="controls" class="controls"></div>
+          <hr />
+          <h3>Graph reading</h3>
+          <div id="readout" class="readout"></div>
+          <button id="copySummary" class="secondary full">Copy learner explanation</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="quiz" class="panel">
+      <div class="card">
+        <h2>Student knowledge test</h2>
+        <p>Questions change order every time. The student must interpret the graph logic, not just memorise labels.</p>
+        <div class="quiz-actions">
+          <button id="newQuiz" class="primary">New 20-question quiz</button>
+          <button id="showAnswers" class="secondary">Show answers</button>
+        </div>
+      </div>
+      <div id="quizBox" class="quiz-list"></div>
+    </section>
+
+    <section id="draw" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Draw-the-graph challenge</h2>
+          <p id="drawPrompt">Click “New drawing task” to begin.</p>
+          <div class="draw-actions">
+            <button id="newDrawTask" class="primary">New drawing task</button>
+            <button id="clearCanvas" class="secondary">Clear drawing</button>
+            <button id="revealDrawMemo" class="secondary">Reveal memo</button>
+          </div>
+          <canvas id="drawCanvas" width="760" height="520" aria-label="Drawing canvas"></canvas>
+          <div id="memoGraphWrap" class="memo-graph-wrap hidden">
+            <h3>Memo graph / exact answer to compare</h3>
+            <canvas id="memoCanvas" width="760" height="520" aria-label="Memo answer graph"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Marking checklist</h2>
+          <div id="drawChecklist" class="checklist"></div>
+          <div id="drawMemo" class="memo hidden"></div>
+          <hr />
+          <h3>Teacher use</h3>
+          <p>Project this page. Learners draw in books, then you reveal the memo. On tablet/laptop, they can draw directly on the canvas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="memo" class="panel">
+      <div class="card">
+        <h2>Teacher memo: key graph rules</h2>
+        <div class="rules-grid">
+          <div><h3>Perfect competition</h3><p>AR = MR = Price. Output is where MC = MR. Profit depends on whether AR is above, equal to or below AC.</p></div>
+          <div><h3>Monopoly</h3><p>AR slopes down. MR lies below AR. Output is where MC = MR, price is read from AR.</p></div>
+          <div><h3>Monopolistic competition</h3><p>Looks like monopoly in the short run, but in the long run it tends to normal profit because firms enter the market.</p></div>
+          <div><h3>Profit/loss</h3><p>Economic profit: Price &gt; AC. Normal profit: Price = AC. Economic loss: Price &lt; AC.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built for Grade 12 Microeconomics graph practice. Works offline after downloading.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
